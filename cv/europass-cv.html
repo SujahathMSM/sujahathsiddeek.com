@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sujahath Siddeek – Europass CV</title>
+<!--
+  Source of public/Sujahath-Siddeek-Europass-CV.pdf, laid out on the Europass CV
+  structure. To update: edit this file, open it in Chrome or Edge, Print, choose
+  "Save as PDF", A4, margins "Default", tick "Background graphics", and save over
+  the PDF in public/.
+-->
+<style>
+  @page { size: A4; margin: 11mm 13mm 11mm 13mm; }
+  :root { --eu: #0e4c92; --eu-soft: #e8eef7; --ink: #1d2327; --muted: #5a6470; --rule: #c9d3df; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Open Sans", Arial, Helvetica, sans-serif; color: var(--ink); font-size: 9pt; line-height: 1.36; }
+  a { color: var(--eu); text-decoration: none; }
+
+  header { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6mm; align-items: end; padding-bottom: 4mm; border-bottom: 2.2pt solid var(--eu); }
+  .name { font-size: 24pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; margin: 0; }
+  .headline { margin: 1.5mm 0 0; font-size: 11pt; color: var(--eu); font-weight: 600; }
+  .format { font-size: 7.5pt; color: var(--muted); text-align: right; white-space: nowrap; align-self: start; }
+  .contact { display: grid; grid-template-columns: auto auto auto; white-space: nowrap; gap: 1.2mm 7mm; margin-top: 3.5mm; font-size: 8.6pt; justify-content: start; }
+  .contact b { font-weight: 600; color: var(--muted); margin-right: 1.5mm; }
+
+  section { margin-top: 3.8mm; }
+  .keep { break-inside: avoid; }
+  h2 { margin: 0 0 2.6mm; font-size: 10.5pt; font-weight: 700; color: var(--eu); letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 3mm; }
+  h2.keepnext { break-after: avoid; }
+  h2::after { content: ""; flex: 1; height: 0.8pt; background: var(--rule); }
+
+  .entry { display: grid; grid-template-columns: 29mm 1fr; gap: 4mm; padding: 1.2mm 0 1.8mm; break-inside: avoid; }
+  .entry + .entry { border-top: 0.5pt solid #e3e8ee; }
+  .when { font-size: 8.2pt; color: var(--muted); line-height: 1.35; }
+  .when strong { display: block; color: var(--ink); font-weight: 600; font-size: 8.6pt; }
+  .role { font-weight: 700; font-size: 10.2pt; margin: 0; }
+  .org { margin: 0.3mm 0 1.2mm; color: var(--eu); font-weight: 600; font-size: 9pt; }
+  .entry p { margin: 0 0 1.2mm; }
+  ul { margin: 0.6mm 0 0; padding-left: 4mm; }
+  li { margin: 0 0 0.7mm; }
+  li::marker { color: var(--eu); }
+  .stack { margin-top: 1.4mm; font-size: 8pt; color: var(--muted); }
+  .stack b { color: var(--ink); font-weight: 600; }
+  .impact { display: flex; gap: 2.5mm; flex-wrap: wrap; margin: 1.2mm 0 1.4mm; }
+  .impact span { background: var(--eu-soft); color: var(--eu); border-radius: 2mm; padding: 0.5mm 2mm; font-size: 8pt; font-weight: 600; }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm 6mm; }
+  .project { break-inside: avoid; padding-top: 1.6mm; border-top: 0.5pt solid #e3e8ee; }
+  .project h3 { margin: 0; font-size: 9.6pt; }
+  .project h3 a { color: var(--ink); }
+  .project p { margin: 0.6mm 0 0; font-size: 8.6pt; }
+  .project .m { color: var(--eu); font-weight: 600; font-size: 8.2pt; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 8.6pt; }
+  th, td { border: 0.6pt solid var(--rule); padding: 1mm 2mm; text-align: center; }
+  th { background: var(--eu-soft); color: var(--eu); font-weight: 600; font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.03em; }
+  td:first-child, th:first-child { text-align: left; font-weight: 600; }
+  .legend { font-size: 7.4pt; color: var(--muted); margin-top: 1.4mm; }
+
+  .skills { display: grid; grid-template-columns: 29mm 1fr; gap: 0.8mm 4mm; font-size: 8.6pt; }
+  .skills dt { font-weight: 600; color: var(--muted); }
+  .skills dd { margin: 0; }
+
+  .certs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.4mm 6mm; font-size: 8.6pt; }
+  .certlist { columns: 2; column-gap: 6mm; font-size: 8.4pt; margin: 0; padding-left: 4mm; }
+  .certlist li { margin: 0 0 0.4mm; break-inside: avoid; }
+  .certs b { font-weight: 600; }
+  .certs span { color: var(--muted); }
+
+  .page-break { break-before: page; }
+  footer { margin-top: 5mm; font-size: 7.2pt; color: var(--muted); border-top: 0.5pt solid var(--rule); padding-top: 1.6mm; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 class="name">Sujahath Siddeek</h1>
+    <p class="headline">Software Engineer, Backend &amp; AI</p>
+    <div class="contact">
+      <span><b>Email</b><a href="mailto:sujahathmhmd@gmail.com">sujahathmhmd@gmail.com</a></span>
+      <span><b>Phone</b>+94 76 843 7143</span>
+      <span><b>Address</b>Beruwala, Sri Lanka</span>
+      <span><b>Website</b><a href="https://sujahathsiddeek.com">sujahathsiddeek.com</a></span>
+      <span><b>GitHub</b><a href="https://github.com/SujahathMSM">github.com/SujahathMSM</a></span>
+      <span><b>LinkedIn</b><a href="https://www.linkedin.com/in/sujahath-siddeek">linkedin.com/in/sujahath-siddeek</a></span>
+    </div>
+  </div>
+  <div class="format">Curriculum vitae<br>Europass format<br>Full name: M.S. Mohamed Sujahath</div>
+</header>
+
+<section>
+  <h2 class="keepnext">About me</h2>
+  <p style="margin:0">
+    Backend and AI engineer with two years of production experience. I build Python and FastAPI services, RAG systems and AI agents, and
+    the software that connects hardware to the cloud: edge controllers, MQTT and Modbus RTU telemetry, time-series storage and dashboards.
+    I measure before I claim, and I check my systems against real data and real hardware before I call them done. Open to remote roles,
+    the UAE and GCC, and relocation to Europe.
+  </p>
+</section>
+
+<section>
+  <h2 class="keepnext">Work experience</h2>
+
+  <div class="entry">
+    <div class="when"><strong>03/2025 – Present</strong>Remote, for the HQ in Ploiești, Romania</div>
+    <div>
+      <p class="role">Software Engineer, Backend &amp; DevOps</p>
+      <p class="org">Blue Brand – Advanced R&amp;D and IP Institute (Sri Lanka branch)</p>
+      <p>I build and run the software behind a live solar and battery energy platform, from Raspberry Pi edge controllers to cloud APIs and databases.</p>
+      <div class="impact"><span>Battery polling failures 80% → 0%</span><span>Controller start-up 5–6 min → 15–30 s</span><span>ARM64 + AMD64 releases</span></div>
+      <ul>
+        <li>Built production Python and FastAPI services that process real-time telemetry and control workflows, with REST and WebSocket APIs for operators.</li>
+        <li>Designed the MQTT (EMQX) and REST links between edge controllers and the cloud, storing versioned telemetry in PostgreSQL and TimescaleDB.</li>
+        <li>Added failover so device or network faults never reach control decisions: health checks, retries, fallback paths, last-known-good values and plausibility checks, with safety-critical control kept local during cloud outages.</li>
+        <li>Traced production incidents through logs, protocol traces and SQL; the fixes produced the polling and start-up gains above.</li>
+        <li>Ship through Docker, GitLab CI/CD, Harbor and Ansible, with multi-architecture releases, staged verification and rollback.</li>
+        <li>Built the operators' control-panel dashboard in Vue 3, TypeScript and Tailwind CSS; run the lab servers and Linux deployments.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Python, FastAPI, PostgreSQL, TimescaleDB, MQTT, Modbus RTU, CAN, ESP32, Raspberry Pi 5, Docker, GitLab CI, Ansible, Vue 3, TypeScript</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="when"><strong>07/2024 – 02/2025</strong>Remote, Sri Lanka</div>
+    <div>
+      <p class="role">Software Engineer Intern, then Associate Software Engineer</p>
+      <p class="org">CodeScale, Colombo</p>
+      <p>WheresNow, a real-time location platform with a mobile app for tracking and monitoring people.</p>
+      <ul>
+        <li>Built the mobile interface in React Native and scalable backend APIs in Node.js and Express.</li>
+        <li>Wrote Android native code for geofencing (real-time location tracking) and in-app purchases.</li>
+        <li>Integrated Firebase for authentication, real-time database sync and push notifications.</li>
+        <li>Owned environments, CI/CD pipelines and AWS infrastructure, plus monitoring and live incidents, in an Agile team.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Node.js, Express, NestJS, React Native, Android, Firebase, Next.js, PostgreSQL, AWS, Git</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="when"><strong>01/2023 – 06/2023</strong>Western Province, Sri Lanka</div>
+    <div>
+      <p class="role">Trainee Engineer</p>
+      <p class="org">Lanka Hydraulic Institute</p>
+      <p>Six-month on-site engineering traineeship; used Python for data analysis on the institute's engineering work.</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="when"><strong>04/2022 – 01/2023</strong>Moratuwa, Sri Lanka</div>
+    <div>
+      <p class="role">Editor in Chief (volunteer)</p>
+      <p class="org">Majlis-Ul-Islam, University of Moratuwa</p>
+      <p>Led the student society's publications and social media channels.</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="when"><strong>2018 – Present</strong>Online and in person</div>
+    <div>
+      <p class="role">Teaching</p>
+      <p class="org">Online and in-person classes</p>
+      <p>Where I learned to explain technical work to people outside it.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="keepnext">Education and training</h2>
+  <div class="entry">
+    <div class="when"><strong>Graduated 07/2024</strong>Moratuwa, Sri Lanka</div>
+    <div>
+      <p class="role">B.Sc. Engineering (Hons) in Earth Resources Engineering</p>
+      <p class="org">University of Moratuwa</p>
+      <p>Specialised in Remote Sensing and GIS.</p>
+    </div>
+  </div>
+  <div class="entry">
+    <div class="when"><strong>2024</strong>Sri Lanka</div>
+    <div>
+      <p class="role">Diploma in Comprehensive Java Development</p>
+      <p class="org">Institute of Software Engineering</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="keepnext">Projects</h2>
+  <div class="projects">
+    <div class="project">
+      <h3><a href="https://github.com/SujahathMSM/gridtwin">GridTwin-HIL</a></h3>
+      <p>AI agents attack a real STM32 + Raspberry Pi 5 energy controller, prove each failure with a hardware timer, then fix it.</p>
+      <p class="m">4 safety bugs fixed · 123.4 ms worst-case trip vs 500 ms limit</p>
+    </div>
+    <div class="project">
+      <h3><a href="https://github.com/SujahathMSM/aerointel">AeroIntel</a></h3>
+      <p>RAG for aircraft maintenance that answers only from the manual and refuses in code otherwise. FastAPI, pgvector.</p>
+      <p class="m">recall@5 1.000 · 17/17 must-not-answer questions caught</p>
+    </div>
+    <div class="project">
+      <h3><a href="https://github.com/SujahathMSM/energy-bill-extractor">Energy Bill Extractor</a></h3>
+      <p>Bill PDF or photo in, checked JSON out. A vision model reads; plain code does the maths.</p>
+      <p class="m">97.5% field accuracy on damaged photos · $0.013 per bill</p>
+    </div>
+    <div class="project">
+      <h3><a href="https://github.com/SujahathMSM/evalX">evalX</a></h3>
+      <p>pytest for AI behaviour, on PyPI: golden datasets, code checks, an LLM judge and a per-case CI gate.</p>
+      <p class="m">296 tests green in CI · 67 cases graded on AeroIntel</p>
+    </div>
+    <div class="project">
+      <h3><a href="https://github.com/SujahathMSM/teams-ops-mcp">Team Ops MCP</a></h3>
+      <p>MCP server giving AI assistants incident search and GitHub tools behind auth, roles and an audit log.</p>
+      <p class="m">3 roles checked inside every tool · 28 tests + end-to-end smoke test</p>
+    </div>
+    <div class="project">
+      <h3><a href="https://github.com/SujahathMSM/cgnat-bypass-wireguard-oracle">A public IP behind CGNAT</a></h3>
+      <p>WireGuard tunnel to an Oracle Cloud VM serving HTTPS from a home server behind carrier-grade NAT.</p>
+      <p class="m">Rs 0 a month instead of ~Rs 18,400 for a static IP</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="keepnext">Digital skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Python, TypeScript, Java, C/C++, Dart, SQL</dd>
+    <dt>AI engineering</dt><dd>Multi-agent systems, RAG, LLM evaluation, vision LLMs, MCP, Ollama; testing with pytest, CI gates and hardware in the loop</dd>
+    <dt>Backend</dt><dd>FastAPI, Pydantic, SQLAlchemy, Node.js, Express, NestJS, MQTT, REST and WebSocket APIs, RBAC</dd>
+    <dt>Data</dt><dd>PostgreSQL, pgvector, TimescaleDB, Redis, DuckDB</dd>
+    <dt>Infrastructure</dt><dd>Docker, GitHub Actions, GitLab CI, Ansible, Harbor, AWS, Oracle Cloud, Linux, WireGuard, iptables, Caddy</dd>
+    <dt>Hardware, IoT</dt><dd>Raspberry Pi 5, STM32, ESP32, Modbus RTU (RS485), CAN</dd>
+    <dt>Frontend, mobile</dt><dd>Vue 3, React, Next.js, React Native, Flutter, Tailwind CSS</dd>
+  </dl>
+</section>
+
+<section>
+  <div class="keep"><h2 class="keepnext">Language skills</h2>
+  <p style="margin:0 0 2mm"><b>Mother tongue:</b> Tamil</p>
+  <table>
+    <thead>
+      <tr><th rowspan="2">Other languages</th><th colspan="2">Understanding</th><th colspan="2">Speaking</th><th>Writing</th></tr>
+      <tr><th>Listening</th><th>Reading</th><th>Spoken production</th><th>Spoken interaction</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr><td>English</td><td>C1</td><td>C1</td><td>C1</td><td>C1</td><td>C1</td></tr>
+      <tr><td>Sinhala</td><td>B1</td><td>B1</td><td>B1</td><td>B1</td><td>B1</td></tr>
+    </tbody>
+  </table>
+  <p class="legend">Levels: A1 and A2: basic user; B1 and B2: independent user; C1 and C2: proficient user (Common European Framework of Reference for Languages).</p></div>
+</section>
+
+<section>
+  <div class="keep"><h2 class="keepnext">Certificates</h2>
+  <ul class="certlist">
+    <li><b>AI Fundamentals</b>, Google, 2026</li>
+    <li><b>Supervised Machine Learning: Regression and Classification</b>, DeepLearning.AI, 2024</li>
+    <li><b>Programming with JavaScript</b>, Meta, 2022</li>
+    <li><b>Introduction to Front-End Development</b>, Meta, 2022</li>
+    <li><b>Python for Everybody Specialization</b>, University of Michigan, 2022</li>
+    <li><b>Google IT Support Professional Certificate</b>, Google, 2021</li>
+  </ul></div>
+</section>
+
+
+</body>
+</html>
