@@ -231,14 +231,33 @@ export const education = [
 /* Skill groups. Names here are matched against each project's `stack` and each
    role's `stack`, so selecting one on the page shows where it was used. */
 export const skillGroups: { name: string; items: string[] }[] = [
-  { name: "Languages", items: ["Python", "TypeScript", "Java", "C/C++", "Dart", "SQL"] },
-  { name: "AI engineering", items: ["Multi-agent systems", "LLM evaluation", "Vision LLMs", "MCP", "Ollama", "Meta Muse"] },
-  { name: "Backend", items: ["FastAPI", "Pydantic", "SQLAlchemy", "NestJS", "Node.js", "MQTT", "RBAC", "Firebase"] },
-  { name: "Data", items: ["PostgreSQL", "pgvector", "TimescaleDB", "Redis", "DuckDB"] },
-  { name: "Infrastructure", items: ["Docker", "GitHub Actions", "GitLab CI", "Ansible", "AWS", "Oracle Cloud", "Linux", "WireGuard", "iptables", "Caddy"] },
-  { name: "Hardware", items: ["Raspberry Pi 5", "STM32", "ESP32", "Modbus RTU", "CAN"] },
-  { name: "Frontend", items: ["Vue 3", "React", "React Native", "Next.js", "Streamlit", "Flutter"] },
-  { name: "Testing", items: ["pytest"] },
+  { name: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java", "C/C++", "Dart", "SQL", "Bash"] },
+  {
+    name: "AI engineering",
+    items: [
+      "RAG", "Vector embeddings", "Semantic search", "Hybrid search", "Reranking", "AI agents", "Multi-agent systems",
+      "Tool calling", "MCP", "Prompt engineering", "Structured outputs", "Guardrails", "LLM evaluation", "LLM-as-judge",
+      "Vision LLMs", "Voice agents", "LLM APIs", "Ollama", "Meta Muse",
+    ],
+  },
+  {
+    name: "Backend",
+    items: [
+      "FastAPI", "Pydantic", "SQLAlchemy", "Alembic", "REST APIs", "WebSocket", "SSE streaming", "NestJS", "Node.js",
+      "Express", "MQTT", "EMQX", "JWT auth", "RBAC", "Rate limiting", "Firebase",
+    ],
+  },
+  { name: "Data", items: ["PostgreSQL", "pgvector", "Full-text search", "TimescaleDB", "Redis", "DuckDB"] },
+  {
+    name: "Infrastructure",
+    items: [
+      "Docker", "CI/CD", "GitHub Actions", "GitLab CI", "Harbor", "Ansible", "AWS", "Oracle Cloud", "Cloudflare",
+      "Linux", "WireGuard", "iptables", "Caddy", "Git",
+    ],
+  },
+  { name: "Hardware", items: ["Raspberry Pi 5", "STM32", "ESP32", "Modbus RTU", "RS485", "CAN", "Hardware-in-the-loop"] },
+  { name: "Frontend", items: ["Vue 3", "React", "React Native", "Next.js", "Tailwind CSS", "Streamlit", "Flutter"] },
+  { name: "Testing", items: ["pytest", "End-to-end tests", "Eval gates in CI", "Linting (ruff)"] },
 ];
 
 export const principles = [
