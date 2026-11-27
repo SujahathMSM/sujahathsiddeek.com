@@ -23,7 +23,7 @@ export function Footer() {
       <div className="wrap flex flex-wrap items-center justify-between gap-3 border-t border-line py-5 text-sm text-muted">
         <p>© 2026 {profile.name}. Built with Next.js, set in Mona Sans and Martian Mono.</p>
         <p className="flex gap-5">
-          <a className="hover:text-ink" href="https://github.com/SujahathMSM/SujahathMSM.github.io">Source</a>
+          <a className="hover:text-ink" href="https://github.com/SujahathMSM/sujahathsiddeek.com">Source</a>
           <Link className="hover:text-ink" href="/#top">Back to top</Link>
         </p>
       </div>

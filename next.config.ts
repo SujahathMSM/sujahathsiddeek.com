@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// Static export for GitHub Pages: `npm run build` writes the whole site to ./out
+// Static export: `npm run build` writes the whole site to ./out, which Cloudflare serves (see wrangler.jsonc)
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,

@@ -1,0 +1,11 @@
+// Cloudflare Workers config: serves the static export in ./out.
+// Cloudflare builds with `npm run build`, then deploys with `npx wrangler deploy`.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sujahathsiddeek",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

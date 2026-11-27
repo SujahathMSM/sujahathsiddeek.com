@@ -68,28 +68,27 @@ public/og-image.png         the link preview image
 
 **Change colours or fonts.** Colour tokens are at the top of `src/app/globals.css`, with separate dark and light values. Fonts are self-hosted from `src/fonts` and set up in `src/app/layout.tsx`.
 
-## Deploy
+## Deploy (Cloudflare)
 
-1. Create a public GitHub repository named exactly `SujahathMSM.github.io`.
-2. Push this folder to its `main` branch:
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "Portfolio site"
-   git remote add origin git@github-personal:SujahathMSM/SujahathMSM.github.io.git
-   git push -u origin main
-   ```
-3. Move the deploy workflow into place, if it isn't there yet. It's in `setup/deploy.yml` and belongs at `.github/workflows/deploy.yml`:
-   ```powershell
-   mkdir .github\workflows -Force; Move-Item setup\deploy.yml .github\workflows\deploy.yml; Remove-Item setup
-   ```
-4. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-5. The workflow builds and publishes on every push to `main`.
-6. Custom domain (`sujahathsiddeek.com`, registered at Spaceship). In Spaceship's DNS for the domain, add:
-   - four `A` records on `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - one `CNAME` record: `www` → `sujahathmsm.github.io`
+The code lives at github.com/SujahathMSM/sujahathsiddeek.com. Cloudflare builds and serves it; the domain is registered at Spaceship.
 
-   Then in **Settings → Pages**, enter `sujahathsiddeek.com` under **Custom domain**, wait for the DNS check to pass and tick **Enforce HTTPS**. Also verify the domain under your account's **Settings → Pages** so nobody else can claim it. `sujahathmsm.github.io` then redirects to the domain. No `CNAME` file is needed, because the site deploys with GitHub Actions.
+1. **Add the domain to Cloudflare.** In the Cloudflare dashboard, add `sujahathsiddeek.com` on the Free plan. Cloudflare gives you two nameservers.
+2. **Point the domain at Cloudflare.** In Spaceship, open the domain, choose custom nameservers and paste Cloudflare's two. Cloudflare emails you when the domain is active (minutes to a few hours).
+3. **Connect the repo.** Workers & Pages → Create → Import a repository → GitHub → `sujahathsiddeek.com`.
+   - Build command: `npm run build`
+   - Deploy command: `npx wrangler deploy`
+   `wrangler.jsonc` tells Cloudflare to serve `./out` and to use `out/404.html` for unknown pages. `.node-version` pins Node 22.
+4. **Attach the domain.** In the Worker: Settings → Domains & Routes → Add → Custom domain → `sujahathsiddeek.com`, then again for `www.sujahathsiddeek.com`.
+5. **Optional, free email forwarding.** Domain → Email → Email Routing: forward `hello@sujahathsiddeek.com` to your Gmail.
+
+Every push to `main` now rebuilds and redeploys the site. To check a deploy locally first:
+
+```bash
+npm run build
+npx wrangler deploy --dry-run
+```
+
+`setup/deploy.yml` is the old GitHub Pages workflow and isn't used any more; it's safe to delete.
 
 ## Checked before shipping
 
