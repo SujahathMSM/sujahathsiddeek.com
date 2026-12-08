@@ -66,7 +66,19 @@ export function Nav() {
   return (
     <header className="no-print fixed inset-x-0 top-0 z-50">
       <div className="wrap flex items-center justify-between gap-3 pt-3">
-        <Link href="/" className={cn(pill, "gap-2.5 pl-2 pr-4 font-[640] text-ink [font-stretch:108%]")} aria-label="Sujahath Siddeek, home">
+        <Link
+          href="/"
+          className={cn(pill, "gap-2.5 pl-2 pr-4 font-[640] text-ink [font-stretch:108%]")}
+          aria-label="Sujahath Siddeek, home"
+          onClick={(e) => {
+            // already on the home page: go back to the top instead of doing nothing
+            if (!isHome || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+            if (window.location.hash) history.replaceState(null, "", "/" + window.location.search);
+            document.getElementById("main")?.focus({ preventScroll: true });
+          }}
+        >
           <BrandMark />
           <span className="whitespace-nowrap text-[0.95rem]">Sujahath Siddeek</span>
         </Link>
