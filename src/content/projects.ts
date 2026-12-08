@@ -28,7 +28,7 @@ export type DiagramSpec = {
   notes?: { x: number; y: number; text: string }[];
 };
 
-export type PlaygroundId = "gridtwin" | "aerointel" | "bill" | "evalx" | "mcp" | "cgnat" | "rs485";
+export type PlaygroundId = "gridtwin" | "aerointel" | "bill" | "evalx" | "mcp" | "cgnat" | "rs485" | "freightops" | "vuln" | "shipcheck" | "hrflow" | "oci" | "floortrace";
 
 export type Project = {
   slug: string;

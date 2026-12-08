@@ -155,6 +155,7 @@ export const newProjects: Record<string, Project> = {
       "Mistral Small with reasoning off passed all 18 drafts first try in 10 s. Large 4 at high reasoning passed 11 and timed out on 6. The hard decisions are in code, so the model doesn't need to reason.",
     ],
     pullQuote: { text: "A bad model can produce a badly worded ticket, but not a wrong priority.", source: "From the vuln-triage-agent README" },
+    playground: { id: "vuln", title: "Score a finding yourself", intro: "Pick a real finding from the bundled scan, or change the signals. The points, tiers and override rules are the project's own policy, running in your browser." },
     diagram: vulnDiagram,
   },
 
@@ -219,6 +220,7 @@ export const newProjects: Record<string, Project> = {
       "Claude Sonnet 5.5, Muse Wonder and Mistral Large 4 all scored 100%. A local 4B model missed 2 invoice numbers but no amounts or charge codes. Sonnet was about 5 times faster than the rest.",
       "Workflow tests skip through the 24-hour SLA and the wait until Friday in under a second each.",
     ],
+    playground: { id: "freightops", title: "Plant a problem in an invoice", intro: "This is invoice inv-007 from the eval set, against the agreed rates for shipment FLX-10237. Plant a problem or edit any field, and the project's own checks decide: auto-approve or a person." },
     diagram: freightDiagram,
   },
 
@@ -253,6 +255,7 @@ export const newProjects: Record<string, Project> = {
       "In an earlier run it caught a false positive in ShipCheck's own breaking-change rule, which led to a stricter Conventional Commits check.",
       "28 tests run offline with a fake model, plus a verdict eval over the fixtures, on every push. LangSmith traces show model spend and every critic tool call.",
     ],
+    playground: { id: "shipcheck", title: "Decide a release", intro: "Choose what went into the latest commit. The specialists' severities and the verdict rule are the project's; the critic adds notes but can't change the verdict, and you make the final call." },
     diagram: shipcheckDiagram,
   },
 
@@ -289,6 +292,7 @@ export const newProjects: Record<string, Project> = {
       "Benchmark on 120,000 rows: a sequential scan of the partition became a bitmap index scan, 2.842 ms to 0.075 ms on one local run.",
       "CI runs Ruff, 15 unit tests and a PostgreSQL integration test for replay idempotency and SCD Type 2 history.",
     ],
+    playground: { id: "hrflow", title: "Kill the consumer mid-write", intro: "Push changes through Kafka, then crash the consumer after a write but before the commit. Restart it and watch the redelivered record land once. Then switch the idempotent sink off." },
     diagram: hrflowDiagram,
   },
 
@@ -337,6 +341,7 @@ export const newProjects: Record<string, Project> = {
       "The tfvars and Terraform state stay out of git, and state can live in OCI Object Storage.",
       "It runs on Oracle's free tier, and the deploy workflow can be copied into any app repo.",
     ],
+    playground: { id: "oci", title: "Push a broken release", intro: "Two slots, one live. Push a release and watch it start in the idle slot and pass its health check before Caddy switches. Then push one with a broken /healthz, and roll back." },
     diagram: ociDiagram,
   },
 
@@ -381,6 +386,7 @@ export const newProjects: Record<string, Project> = {
       "The first version used OpenCV's HOG detector. The walkthrough in the repo compares it with YOLOX on the same scene.",
       "Honest limits: IDs can change after a long occlusion, and the demo map uses relative units until real floor measurements are supplied.",
     ],
+    playground: { id: "floortrace", title: "Map a camera onto the floor", intro: "This is the demo frame and calibration from the repo. Drag a foot point and watch its floor position update; drag a corner and the whole mapping changes. The README's example pixel (309, 292) maps to about (57.47, 88.47)." },
     diagram: floorDiagram,
   },
 };

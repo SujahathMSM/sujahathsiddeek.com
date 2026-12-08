@@ -550,3 +550,19 @@ kbd {
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; }
 }
 
+
+/* Text inputs and selects inside playgrounds */
+.field {
+  min-height: 36px;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.field:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+select.field { cursor: pointer; }
+.drag-handle { cursor: grab; touch-action: none; }
+.drag-handle:active { cursor: grabbing; }
+.drag-handle:focus-visible { outline: none; stroke: var(--amber); stroke-width: 4; }

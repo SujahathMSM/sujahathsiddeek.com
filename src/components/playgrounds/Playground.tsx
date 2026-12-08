@@ -8,6 +8,12 @@ import { RegressionGate } from "./RegressionGate";
 import { McpRoles } from "./McpRoles";
 import { CgnatPath } from "./CgnatPath";
 import { BusExplorer } from "./BusExplorer";
+import { InvoiceChecker } from "./InvoiceChecker";
+import { PriorityScorer } from "./PriorityScorer";
+import { ShipGate } from "./ShipGate";
+import { CdcReplay } from "./CdcReplay";
+import { BlueGreen } from "./BlueGreen";
+import { FloorMap } from "./FloorMap";
 
 export function Playground({ id }: { id: PlaygroundId }) {
   switch (id) {
@@ -25,5 +31,17 @@ export function Playground({ id }: { id: PlaygroundId }) {
       return <CgnatPath />;
     case "rs485":
       return <BusExplorer />;
+    case "freightops":
+      return <InvoiceChecker />;
+    case "vuln":
+      return <PriorityScorer />;
+    case "shipcheck":
+      return <ShipGate />;
+    case "hrflow":
+      return <CdcReplay />;
+    case "oci":
+      return <BlueGreen />;
+    case "floortrace":
+      return <FloorMap />;
   }
 }
