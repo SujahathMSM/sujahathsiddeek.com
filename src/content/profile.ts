@@ -2,7 +2,7 @@ export const profile = {
   name: "Sujahath Siddeek",
   legalName: "M.S. Mohamed Sujahath",
   role: "Backend & AI engineer",
-  location: "Beruwala, Sri Lanka",
+  location: "Colombo, Sri Lanka",
   timeZone: "Asia/Colombo",
   email: "sujahathmhmd@gmail.com",
   github: "https://github.com/SujahathMSM",
@@ -73,7 +73,7 @@ export const systemLayers: Layer[] = [
       "FastAPI services with REST and WebSocket APIs and a Vue 3 dashboard for operators, plus an MCP server where sign-in, role checks and an audit log sit inside every tool.",
     proof: { value: "3 roles", label: "checked inside every tool, not just at the door (Team Ops MCP)" },
     stack: ["FastAPI", "Pydantic", "WebSocket", "RBAC", "MCP", "Vue 3"],
-    projects: ["battery-platform", "team-ops-mcp"],
+    projects: ["battery-platform", "team-ops-mcp", "freightops"],
   },
   {
     id: "data",
@@ -82,7 +82,7 @@ export const systemLayers: Layer[] = [
     summary: "Versioned telemetry in PostgreSQL and TimescaleDB, vector search with pgvector, and Redis for rate limiting.",
     proof: { value: "1.000", label: "recall@5 on AeroIntel's answerable questions, with pgvector" },
     stack: ["PostgreSQL", "TimescaleDB", "pgvector", "Redis"],
-    projects: ["battery-platform", "aerointel"],
+    projects: ["battery-platform", "hrflow-cdc", "aerointel"],
   },
   {
     id: "ai",
@@ -92,7 +92,7 @@ export const systemLayers: Layer[] = [
       "RAG that refuses when the source doesn't cover a question, vision models that only read while code does the checking, agents that crash-test hardware, and evaluation gates that fail CI when any case gets worse.",
     proof: { value: "17/17", label: "must-not-answer questions caught by AeroIntel" },
     stack: ["RAG", "Multi-agent systems", "Vision LLMs", "LLM evaluation", "Ollama"],
-    projects: ["aerointel", "bill-extractor", "evalx", "gridtwin"],
+    projects: ["aerointel", "vuln-triage", "shipcheck", "bill-extractor", "evalx", "gridtwin"],
   },
   {
     id: "ship",
@@ -102,7 +102,7 @@ export const systemLayers: Layer[] = [
       "Every layer ships the same way: Docker images, GitLab CI/CD and GitHub Actions, Harbor and Ansible, with multi-architecture builds, staged verification and rollback.",
     proof: { value: "ARM64 + AMD64", label: "release builds from one pipeline" },
     stack: ["Docker", "GitLab CI", "GitHub Actions", "Ansible", "Harbor"],
-    projects: ["battery-platform", "evalx"],
+    projects: ["oci-deploy-kit", "battery-platform", "evalx"],
   },
 ];
 
@@ -125,7 +125,7 @@ export type Role = {
   short: string; // label on the role tabs
   traceLabel?: string; // shorter label on the trace, for short roles
   where: string;
-  kind: "Full-time" | "Internship" | "Volunteer";
+  kind: "Full-time" | "Internship" | "Seasonal";
   summary: string;
   highlights: string[];
   impact?: { value: string; label: string }[];
@@ -135,62 +135,65 @@ export type Role = {
 
 export const experience: Role[] = [
   {
-    start: "Mar 2025",
+    start: "Feb 2025",
     end: "Now",
-    title: "Software Engineer, Backend & DevOps",
-    org: "Blue Brand – Advanced R&D and IP Institute, Sri Lanka branch",
+    title: "AI Engineer (Backend AI & Embedded Systems)",
+    org: "Blue Brand Battery",
     short: "Blue Brand",
-    where: "Remote, for the HQ in Ploiești, Romania",
+    where: "Remote, Ploiești, Romania",
     kind: "Full-time",
     summary:
-      "I build and run the software behind a live solar and battery energy platform, from Raspberry Pi edge controllers to cloud APIs and databases.",
+      "AI and backend engineer on a live solar and battery platform, building LLM agents and RAG over company data, plus the edge-to-cloud systems behind it.",
     highlights: [
-      "Built production Python and FastAPI services that process real-time telemetry and control workflows, with REST and WebSocket APIs for operators.",
-      "Designed the MQTT (EMQX) and REST links between Raspberry Pi edge controllers and the cloud, storing versioned telemetry in PostgreSQL and TimescaleDB.",
-      "Added failover so device or network faults never reach control decisions: health checks, retries, fallback paths, last-known-good values and plausibility checks. Safety-critical control stays local when the cloud is down.",
-      "Traced production incidents through logs, protocol traces and SQL. The fixes took battery polling failures from about 80% to 0% and controller start-up from 5–6 minutes to 15–30 seconds.",
-      "Ship with Docker, GitLab CI/CD, Harbor and Ansible: multi-architecture (ARM64 and AMD64) releases, staged verification and rollback.",
-      "Built the operators' control-panel dashboard in Vue 3, TypeScript and Tailwind CSS, and run the lab servers and Linux deployments.",
+      "Built and rolled out AI agents and internal document search to 20+ team members. The agents used LangChain and LangGraph to turn plain-English questions into SQL, generate reports, update records and flag anomalies in the company database.",
+      "Built a retrieval-augmented generation (RAG) system over thousands of internal technical PDFs. Hosted Llama and Mistral locally with Ollama and used pgvector and Qdrant for vector search, keeping company data in-house.",
+      "Developed production Python and FastAPI services for a residential solar and battery system. Connected Raspberry Pi controllers to cloud services over MQTT and REST, stored telemetry in PostgreSQL and TimescaleDB, and streamed live readings to operators over WebSockets.",
+      "Helped build and verify STM32 failover for local energy control. In a 36-hour test with the Raspberry Pi offline, the backup controller ran the energy policy and handed control back when the Pi recovered.",
+      "Used logs, protocol traces and SQL to diagnose production failures. A firmware CRC fix cut the STM32's steady-state battery-polling failures from about 80% to 0%. A separate startup fix cut controller restart time from 5–6 minutes to 15–30 seconds.",
+      "Shipped ARM64 and AMD64 Docker images through Harbor for cloud and Raspberry Pi deployments, worked on release automation with Ansible and GitLab CI/CD, and built the operator control panel with Vue 3 and TypeScript.",
     ],
     impact: [
-      { value: "80% → 0%", label: "battery polling failures" },
-      { value: "5 min → 15 s", label: "controller start-up, from 5–6 min to 15–30 s" },
-      { value: "2 archs", label: "ARM64 and AMD64 builds from one pipeline" },
+      { value: "20+", label: "team members using the AI agents and document search" },
+      { value: "80% → 0%", label: "battery-polling failures after a firmware CRC fix" },
+      { value: "5 min → 15 s", label: "controller restart, from 5–6 min to 15–30 s" },
     ],
-    stack: ["Python", "FastAPI", "PostgreSQL", "TimescaleDB", "MQTT", "Modbus RTU", "CAN", "ESP32", "Raspberry Pi 5", "Docker", "GitLab CI", "Ansible", "Vue 3", "TypeScript"],
+    stack: [
+      "Python", "LangChain", "LangGraph", "RAG", "Text-to-SQL", "Ollama", "pgvector", "Qdrant", "FastAPI", "PostgreSQL", "TimescaleDB",
+      "MQTT", "WebSocket", "STM32", "Modbus RTU", "CAN", "ESP32", "Raspberry Pi 5", "Docker", "Harbor", "GitLab CI", "Ansible", "Vue 3", "TypeScript",
+    ],
     writeup: "battery-platform",
   },
   {
-    start: "Jul 2024",
+    start: "Aug 2024",
     end: "Feb 2025",
-    title: "Software Engineer Intern, then Associate Engineer",
-    org: "CodeScale, Colombo",
+    title: "Software Engineer (Intern/ASE)",
+    org: "CodeScale",
     short: "CodeScale",
     where: "Remote, Sri Lanka",
     kind: "Full-time",
-    summary:
-      "WheresNow, a real-time location platform with a mobile app for tracking and monitoring people. I worked across the app, the backend APIs and the infrastructure.",
+    summary: "Full-stack and cloud engineering on WheresNow, a real-time location-tracking platform with mobile, web and backend components.",
     highlights: [
-      "Built the WheresNow mobile interface in React Native and wrote scalable backend APIs in Node.js and Express.",
-      "Wrote Android native code for features React Native couldn't reach: geofencing for real-time location tracking, and in-app purchases.",
-      "Integrated Firebase for sign-in, real-time database sync and push notifications.",
-      "Owned the environments: CI/CD pipelines, AWS infrastructure, monitoring and live incidents.",
-      "Worked in an Agile team with Git and GitHub flow.",
+      "Built backend APIs with Node.js, Express.js and NestJS, and web features with Next.js and React.",
+      "Developed the WheresNow mobile app in React Native, adding Android native modules for geofencing-based real-time location tracking and in-app purchases.",
+      "Integrated Firebase for authentication, real-time database sync and push notifications.",
+      "Set up and owned AWS environments: EC2 and VPC networking, S3 and CloudFront, IAM, Lambda and API Gateway.",
+      "Ran CI/CD deployments, monitored production and handled live incidents.",
+      "Worked in an Agile team with Git and GitHub workflows.",
     ],
-    stack: ["Node.js", "NestJS", "React Native", "Firebase", "Next.js", "React", "PostgreSQL", "AWS"],
+    stack: ["Node.js", "Express", "NestJS", "Next.js", "React", "React Native", "Firebase", "AWS", "CI/CD", "Git"],
   },
   {
     start: "Jan 2023",
     end: "Jun 2023",
-    title: "Trainee Engineer",
+    title: "Engineering Intern",
     org: "Lanka Hydraulic Institute",
     short: "Lanka Hydraulic",
     traceLabel: "LHI",
     where: "On-site, Western Province, Sri Lanka",
     kind: "Internship",
-    summary: "A six-month engineering traineeship before I moved into software.",
-    highlights: ["Used Python for data analysis on the institute's engineering work."],
-    stack: ["Python"],
+    summary: "A six-month engineering internship before I moved into software.",
+    highlights: ["Used Python and Git for data analysis on the institute's engineering work."],
+    stack: ["Python", "Git"],
   },
   {
     start: "Apr 2022",
@@ -200,7 +203,7 @@ export const experience: Role[] = [
     short: "Editor in Chief",
     traceLabel: "Editor",
     where: "Hybrid, Moratuwa",
-    kind: "Volunteer",
+    kind: "Seasonal",
     summary: "Led the student society's publications and social media for a season.",
     highlights: ["Ran the society's publications and its social media channels."],
     stack: [],
@@ -235,29 +238,29 @@ export const skillGroups: { name: string; items: string[] }[] = [
   {
     name: "AI engineering",
     items: [
-      "RAG", "Vector embeddings", "Semantic search", "Hybrid search", "Reranking", "AI agents", "Multi-agent systems",
-      "Tool calling", "MCP", "Prompt engineering", "Structured outputs", "Guardrails", "LLM evaluation", "LLM-as-judge",
-      "Vision LLMs", "Voice agents", "LLM APIs", "Ollama", "Meta Muse",
+      "RAG", "Vector embeddings", "Semantic search", "Hybrid search", "Reranking", "AI agents", "Multi-agent systems", "LangChain", "LangGraph", "LangSmith",
+      "Tool calling", "MCP", "Prompt engineering", "Structured outputs", "Guardrails", "Human-in-the-loop", "LLM evaluation", "LLM-as-judge", "Text-to-SQL",
+      "Vision LLMs", "Voice agents", "Computer vision", "OpenCV", "YOLOX", "ByteTrack", "LLM APIs", "Mistral", "Ollama", "Meta Muse",
     ],
   },
   {
     name: "Backend",
     items: [
       "FastAPI", "Pydantic", "SQLAlchemy", "Alembic", "REST APIs", "WebSocket", "SSE streaming", "NestJS", "Node.js",
-      "Express", "MQTT", "EMQX", "JWT auth", "RBAC", "Rate limiting", "Firebase",
+      "Express", "Zod", "Temporal", "Kafka", "Debezium", "MQTT", "EMQX", "JWT auth", "RBAC", "Rate limiting", "Jira", "ServiceNow", "Firebase",
     ],
   },
-  { name: "Data", items: ["PostgreSQL", "pgvector", "Full-text search", "TimescaleDB", "Redis", "DuckDB"] },
+  { name: "Data", items: ["PostgreSQL", "pgvector", "Qdrant", "Full-text search", "TimescaleDB", "MySQL", "SQLite", "Redis", "DuckDB", "Data warehousing"] },
   {
     name: "Infrastructure",
     items: [
-      "Docker", "CI/CD", "GitHub Actions", "GitLab CI", "Harbor", "Ansible", "AWS", "Oracle Cloud", "Cloudflare",
+      "Docker", "Terraform", "CI/CD", "Blue/green deploys", "GitHub Actions", "GitLab CI", "Harbor", "Ansible", "AWS", "Oracle Cloud", "Cloudflare",
       "Linux", "WireGuard", "iptables", "Caddy", "Git",
     ],
   },
   { name: "Hardware", items: ["Raspberry Pi 5", "STM32", "ESP32", "Modbus RTU", "RS485", "CAN", "Hardware-in-the-loop"] },
   { name: "Frontend", items: ["Vue 3", "React", "React Native", "Next.js", "Tailwind CSS", "Streamlit", "Flutter"] },
-  { name: "Testing", items: ["pytest", "End-to-end tests", "Eval gates in CI", "Linting (ruff)"] },
+  { name: "Testing", items: ["pytest", "Vitest", "End-to-end tests", "Eval gates in CI", "Linting (ruff)"] },
 ];
 
 export const principles = [

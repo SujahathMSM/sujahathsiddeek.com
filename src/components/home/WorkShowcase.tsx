@@ -110,7 +110,7 @@ export function WorkShowcase() {
         <div className="grid gap-6 md:grid-cols-2 md:items-end">
           <h2 id="work-title" className="display text-[clamp(2.7rem,6.4vw,6rem)]">Selected work</h2>
           <p className="max-w-[50ch] text-lg text-ink-2 md:justify-self-end">
-            Seven projects. Each {writeupName.one} takes the build apart: the design, the measured results and a demo you can run in your browser.
+            {projects.length} projects. Each {writeupName.one} takes the build apart: the design, the measured results, and on most of them a demo you can run in your browser.
           </p>
         </div>
 

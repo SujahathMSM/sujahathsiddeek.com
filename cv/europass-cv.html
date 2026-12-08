@@ -77,11 +77,11 @@
 <header>
   <div>
     <h1 class="name">Sujahath Siddeek</h1>
-    <p class="headline">Software Engineer, Backend &amp; AI</p>
+    <p class="headline">AI Engineer · Backend &amp; Embedded Systems</p>
     <div class="contact">
       <span><b>Email</b><a href="mailto:sujahathmhmd@gmail.com">sujahathmhmd@gmail.com</a></span>
       <span><b>Phone</b>+94 76 843 7143</span>
-      <span><b>Address</b>Beruwala, Sri Lanka</span>
+      <span><b>Address</b>Colombo, Sri Lanka</span>
       <span><b>Website</b><a href="https://sujahathsiddeek.com">sujahathsiddeek.com</a></span>
       <span><b>GitHub</b><a href="https://github.com/SujahathMSM">github.com/SujahathMSM</a></span>
       <span><b>LinkedIn</b><a href="https://www.linkedin.com/in/sujahath-siddeek">linkedin.com/in/sujahath-siddeek</a></span>
@@ -104,53 +104,51 @@
   <h2 class="keepnext">Work experience</h2>
 
   <div class="entry">
-    <div class="when"><strong>03/2025 – Present</strong>Remote, for the HQ in Ploiești, Romania</div>
+    <div class="when"><strong>02/2025 – Present</strong>Remote, Ploiești, Romania</div>
     <div>
-      <p class="role">Software Engineer, Backend &amp; DevOps</p>
-      <p class="org">Blue Brand – Advanced R&amp;D and IP Institute (Sri Lanka branch)</p>
-      <p>I build and run the software behind a live solar and battery energy platform, from Raspberry Pi edge controllers to cloud APIs and databases.</p>
-      <div class="impact"><span>Battery polling failures 80% → 0%</span><span>Controller start-up 5–6 min → 15–30 s</span><span>ARM64 + AMD64 releases</span></div>
+      <p class="role">AI Engineer (Backend AI &amp; Embedded Systems)</p>
+      <p class="org">Blue Brand Battery</p>
+      <p>AI and backend engineer on a live solar and battery platform, building LLM agents and RAG over company data, plus the edge-to-cloud systems behind it.</p>
       <ul>
-        <li>Built production Python and FastAPI services that process real-time telemetry and control workflows, with REST and WebSocket APIs for operators.</li>
-        <li>Designed the MQTT (EMQX) and REST links between edge controllers and the cloud, storing versioned telemetry in PostgreSQL and TimescaleDB.</li>
-        <li>Added failover so device or network faults never reach control decisions: health checks, retries, fallback paths, last-known-good values and plausibility checks, with safety-critical control kept local during cloud outages.</li>
-        <li>Traced production incidents through logs, protocol traces and SQL; the fixes produced the polling and start-up gains above.</li>
-        <li>Ship through Docker, GitLab CI/CD, Harbor and Ansible, with multi-architecture releases, staged verification and rollback.</li>
-        <li>Built the operators' control-panel dashboard in Vue 3, TypeScript and Tailwind CSS; run the lab servers and Linux deployments.</li>
+        <li>Rolled out AI agents and internal document search to 20+ team members; LangChain/LangGraph agents turn plain-English questions into SQL, generate reports, update records and flag anomalies.</li>
+        <li>Built a RAG system over thousands of internal technical PDFs, hosting Llama and Mistral locally with Ollama and using pgvector and Qdrant for vector search, keeping company data in-house.</li>
+        <li>Developed production Python/FastAPI services for a residential solar and battery system: Raspberry Pi controllers linked to the cloud over MQTT and REST, telemetry in PostgreSQL/TimescaleDB, live WebSocket readings for operators.</li>
+        <li>Helped build and verify STM32 failover for local energy control: in a 36-hour test with the Pi offline, the backup ran the energy policy and handed control back on recovery.</li>
+        <li>Diagnosed production failures with logs, protocol traces and SQL: a firmware CRC fix cut battery-polling failures from ~80% to 0%; a startup fix cut controller restart from 5–6 min to 15–30 s.</li>
+        <li>Shipped ARM64 and AMD64 Docker images through Harbor, worked on release automation with Ansible and GitLab CI/CD, and built the operator control panel with Vue 3 and TypeScript.</li>
       </ul>
-      <p class="stack"><b>Stack:</b> Python, FastAPI, PostgreSQL, TimescaleDB, MQTT, Modbus RTU, CAN, ESP32, Raspberry Pi 5, Docker, GitLab CI, Ansible, Vue 3, TypeScript</p>
+      <p class="stack"><b>Stack:</b> Python, LangChain, LangGraph, RAG, Ollama, pgvector, Qdrant, FastAPI, PostgreSQL, TimescaleDB, MQTT, WebSockets, STM32, Raspberry Pi, Docker, Harbor, GitLab CI, Ansible, Vue 3, TypeScript</p>
     </div>
   </div>
 
   <div class="entry">
-    <div class="when"><strong>07/2024 – 02/2025</strong>Remote, Sri Lanka</div>
+    <div class="when"><strong>08/2024 – 02/2025</strong>Remote, Sri Lanka</div>
     <div>
-      <p class="role">Software Engineer Intern, then Associate Software Engineer</p>
-      <p class="org">CodeScale, Colombo</p>
-      <p>WheresNow, a real-time location platform with a mobile app for tracking and monitoring people.</p>
+      <p class="role">Software Engineer (Intern/ASE)</p>
+      <p class="org">CodeScale</p>
+      <p>Full-stack and cloud engineering on WheresNow, a real-time location-tracking platform with mobile, web and backend components.</p>
       <ul>
-        <li>Built the mobile interface in React Native and scalable backend APIs in Node.js and Express.</li>
-        <li>Wrote Android native code for geofencing (real-time location tracking) and in-app purchases.</li>
-        <li>Integrated Firebase for authentication, real-time database sync and push notifications.</li>
-        <li>Owned environments, CI/CD pipelines and AWS infrastructure, plus monitoring and live incidents, in an Agile team.</li>
+        <li>Built backend APIs with Node.js, Express.js and NestJS, web features with Next.js and React, and the React Native mobile app with Android native modules for geofencing and in-app purchases.</li>
+        <li>Integrated Firebase for authentication, real-time sync and push notifications.</li>
+        <li>Owned AWS environments (EC2/VPC, S3/CloudFront, IAM, Lambda, API Gateway), CI/CD deployments and live incidents.</li>
       </ul>
-      <p class="stack"><b>Stack:</b> Node.js, Express, NestJS, React Native, Android, Firebase, Next.js, PostgreSQL, AWS, Git</p>
+      <p class="stack"><b>Stack:</b> Node.js, Express, NestJS, Next.js, React, React Native, Android, Firebase, AWS, Git</p>
     </div>
   </div>
 
   <div class="entry">
     <div class="when"><strong>01/2023 – 06/2023</strong>Western Province, Sri Lanka</div>
     <div>
-      <p class="role">Trainee Engineer</p>
+      <p class="role">Engineering Intern</p>
       <p class="org">Lanka Hydraulic Institute</p>
-      <p>Six-month on-site engineering traineeship; used Python for data analysis on the institute's engineering work.</p>
+      <p>Six-month on-site engineering internship; used Python and Git for data analysis on the institute's engineering work.</p>
     </div>
   </div>
 
   <div class="entry">
     <div class="when"><strong>04/2022 – 01/2023</strong>Moratuwa, Sri Lanka</div>
     <div>
-      <p class="role">Editor in Chief (volunteer)</p>
+      <p class="role">Editor in Chief (seasonal)</p>
       <p class="org">Majlis-Ul-Islam, University of Moratuwa</p>
       <p>Led the student society's publications and social media channels.</p>
     </div>

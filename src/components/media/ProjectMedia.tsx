@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { McpTerminal } from "./McpTerminal";
 import { Rs485Visual } from "./Rs485Visual";
 import { DistanceGateVisual } from "./DistanceGateVisual";
+import { Diagram } from "@/components/work/Diagram";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Props = {
@@ -45,6 +46,10 @@ export function ProjectMedia({ media, active = true, priority, className, layout
           )
         ) : media.kind === "video" ? (
           <AutoVideo src={media.src} poster={media.poster} active={active} stage={layout === "stage"} />
+        ) : media.kind === "diagram" ? (
+          <div className={cn("diagram flex items-center overflow-x-auto p-4 md:p-8", layout === "stage" && "h-full")} tabIndex={active ? 0 : -1} aria-label={`${media.title}, scrolls sideways on small screens`}>
+            <div className="mx-auto w-full min-w-[640px] max-w-[960px]"><Diagram spec={media.spec} id={`m-${media.title.replace(/\W+/g, "-")}`} title={media.title} /></div>
+          </div>
         ) : media.id === "mcp-terminal" ? (
           <McpTerminal active={active} />
         ) : media.id === "rs485" ? (

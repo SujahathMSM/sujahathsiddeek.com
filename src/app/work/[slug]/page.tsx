@@ -34,7 +34,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const next = projects[(index + 1) % projects.length];
 
   const sections = [
-    { id: "playground", label: p.playground.title },
+    ...(p.playground ? [{ id: "playground", label: p.playground.title }] : []),
     { id: "problem", label: "The problem" },
     { id: "approach", label: "How I built it" },
     { id: "results", label: "What happened" },
@@ -84,6 +84,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         </dl>
       </div>
 
+      {p.playground ? (
       <section id="playground" className="mt-20 border-y border-line bg-bg-2 py-20 md:mt-28 md:py-28" aria-labelledby="pg-title">
         <div className="wrap">
           <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end">
@@ -95,8 +96,9 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           </div>
         </div>
       </section>
+      ) : null}
 
-      <div className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20">
+      <div className={`wrap grid gap-12 py-20 md:py-28 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20${p.playground ? "" : " mt-6"}`}>
         <CaseToc sections={sections} />
         <div className="min-w-0 max-w-[74ch] space-y-20">
           <section id="problem" aria-labelledby="h-problem">

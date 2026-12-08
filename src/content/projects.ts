@@ -3,6 +3,8 @@
    evaluation files. Edit this file to change what the site says.
    -------------------------------------------------------------------------- */
 
+import { newProjects } from "./projects-new";
+
 export type Category = "ai" | "backend" | "hardware" | "infra";
 
 export type Metric = { value: string; label: string };
@@ -11,7 +13,8 @@ export type ProjectLink = { label: string; href: string };
 export type Media =
   | { kind: "image"; src: string; alt: string; width: number; height: number; caption: string; fit?: "cover" | "contain"; light?: boolean }
   | { kind: "video"; src: string; poster: string; caption: string; light?: boolean }
-  | { kind: "component"; id: "mcp-terminal" | "rs485" | "distance-gate"; caption: string };
+  | { kind: "component"; id: "mcp-terminal" | "rs485" | "distance-gate"; caption: string }
+  | { kind: "diagram"; spec: DiagramSpec; title: string; caption: string; light?: boolean };
 
 export type DiagramNode = { id: string; x: number; y: number; w: number; h: number; label: string; sub?: string; tone?: "amber" | "teal" };
 export type DiagramEdge = { points: [number, number][]; label?: string; lx?: number; ly?: number; anchor?: "start" | "middle" | "end"; both?: boolean; dashed?: boolean; noArrow?: boolean; flow?: boolean };
@@ -46,11 +49,11 @@ export type Project = {
   approach: string[];
   results: string[];
   pullQuote?: { text: string; source: string };
-  playground: { id: PlaygroundId; title: string; intro: string };
+  playground?: { id: PlaygroundId; title: string; intro: string };
   diagram: DiagramSpec;
 };
 
-export const projects: Project[] = [
+const coreProjects: Project[] = [
   {
     slug: "gridtwin",
     title: "GridTwin-HIL",
@@ -422,7 +425,7 @@ export const projects: Project[] = [
     short: "Production work at Blue Brand",
     pitch:
       "The production backend and edge controller for a home battery system: an inverter, a smart meter and a BMS on one Raspberry Pi 5.",
-    when: "Mar 2025 to now",
+    when: "Feb 2025 to now",
     role: "Software Engineer, Blue Brand",
     context: "Company work. The code is private.",
     cats: ["backend", "hardware", "infra"],
@@ -549,13 +552,21 @@ export const projects: Project[] = [
   },
 ];
 
+const bySlug = Object.fromEntries([...coreProjects, ...Object.values(newProjects)].map((p) => [p.slug, p]));
+
+/* Site order: the strongest work first. */
+export const projects: Project[] = [
+  "gridtwin", "aerointel", "vuln-triage", "freightops", "shipcheck", "bill-extractor", "evalx",
+  "team-ops-mcp", "hrflow-cdc", "battery-platform", "floortrace", "oci-deploy-kit", "cgnat",
+].map((slug) => bySlug[slug]);
+
 /* Order shown when a recruiter picks a role in "What are you hiring for?":
    the most relevant project first. Projects not listed fall back to site order. */
 export const focusOrder: Record<Category, string[]> = {
-  ai: ["aerointel", "gridtwin", "bill-extractor", "evalx", "team-ops-mcp"],
-  backend: ["battery-platform", "aerointel", "team-ops-mcp", "bill-extractor"],
+  ai: ["aerointel", "vuln-triage", "freightops", "gridtwin", "shipcheck", "bill-extractor", "evalx", "team-ops-mcp", "floortrace"],
+  backend: ["battery-platform", "hrflow-cdc", "freightops", "aerointel", "vuln-triage", "team-ops-mcp", "bill-extractor", "floortrace"],
   hardware: ["gridtwin", "battery-platform"],
-  infra: ["cgnat", "battery-platform", "team-ops-mcp"],
+  infra: ["oci-deploy-kit", "cgnat", "battery-platform", "team-ops-mcp"],
 };
 
 export const moreProjects = [
